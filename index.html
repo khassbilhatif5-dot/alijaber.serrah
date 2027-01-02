@@ -55,7 +55,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 html{color-scheme:light dark}
 /* Layout: a bound-volume feel. Sticky chapter bar, one chapter visible at a time, long-form Naskh text in a narrow column, hijri-year markers on the margin where order is real. */
@@ -68,8 +68,9 @@ html{color-scheme:light dark}
   --accent: #0e5b47;
   --gold: #9a7425;
   --on-accent: #f6f7f3;
+  --f-key: "Aref Ruqaa", "Amiri", serif;
   --f-display: "Tajawal", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
-  --f-body: "Tajawal", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
+  --f-body: "Amiri", "Tajawal", "Geeza Pro", "Traditional Arabic", serif;
   --f-label: "Tajawal", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -107,7 +108,7 @@ body::before {
   padding-inline: max(16px, env(safe-area-inset-left, 0px));
 }
 .bar-in { max-width: 760px; margin-inline: auto; display: flex; align-items: center; gap: 12px; justify-content: space-between; min-height: 52px; flex-wrap: wrap; padding-block: 6px; }
-.brand { font-family: var(--f-display); font-size: 20px; color: var(--accent); white-space: nowrap; }
+.brand { font-family: var(--f-key); font-size: 20px; color: var(--accent); white-space: nowrap; }
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .tabs a {
   font-family: var(--f-label); font-size: 14px; line-height: 1.4; text-decoration: none;
@@ -129,19 +130,19 @@ section.view[hidden] { display: none; }
 .cover { text-align: center; padding-block: 40px 28px; }
 .eyebrow { font-family: var(--f-label); font-size: 15px; letter-spacing: .06em; color: var(--gold); margin: 0; }
 .cover h1 {
-  font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 6.4vw, 52px);
+  font-family: var(--f-key); font-weight: 700; font-size: clamp(32px, 6.4vw, 52px);
   line-height: 1.45; margin: 10px 0 4px; color: var(--accent); text-wrap: balance;
 }
-.cover .name { font-family: var(--f-display); font-size: clamp(22px, 5vw, 30px); line-height: 1.8; margin: 0; text-wrap: balance; }
+.cover .name { font-family: var(--f-key); font-size: clamp(22px, 5vw, 30px); line-height: 1.8; margin: 0; text-wrap: balance; }
 .years {
   display: inline-flex; align-items: center; gap: 14px; margin-top: 18px;
   font-family: var(--f-label); font-size: 17px; color: var(--muted);
 }
 .years::before, .years::after { content: ""; width: 56px; height: 1px; background: var(--gold); }
-.basmala { font-family: var(--f-display); font-size: 28px; text-align: center; color: var(--accent); margin: 34px 0 6px; }
+.basmala { font-family: var(--f-key); font-size: 28px; text-align: center; color: var(--accent); margin: 34px 0 6px; }
 
 h2 {
-  font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 6vw, 38px);
+  font-family: var(--f-key); font-weight: 700; font-size: clamp(28px, 6vw, 38px);
   line-height: 1.6; margin: 0 0 10px; color: var(--accent); text-wrap: balance;
 }
 h3 {
@@ -214,7 +215,7 @@ footer { text-align: center; font-family: var(--f-label); font-size: 13px; color
 blockquote.tr { padding: 12px 18px; margin: 14px 0; }
 .link-line { font-family: var(--f-label); font-size: 15px; line-height: 1.9; }
 .link-line a, .resources a { color: var(--accent); }
-.dua { font-family: var(--f-display); font-size: 24px; text-align: center; color: var(--accent); margin: 36px 0 20px; line-height: 1.9; }
+.dua { font-family: var(--f-key); font-size: 24px; text-align: center; color: var(--accent); margin: 36px 0 20px; line-height: 1.9; }
 .resources { display: grid; gap: 8px; font-family: var(--f-label); font-size: 15px; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 16px 20px; }
 .tabs a { white-space: nowrap; }
 
@@ -338,14 +339,14 @@ html.splash { overflow: hidden; }
 .splash-ov.out { opacity: 0; pointer-events: none; }
 .splash-m { width: min(72vmin, 470px); flex: none; }
 .splash-eyebrow { font-family: var(--f-label); font-size: 16px; letter-spacing: .06em; color: var(--gold); margin: 6px 0 0; line-height: 1.8; }
-.splash-name { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 8vw, 54px); line-height: 1.5; margin: 0; color: var(--accent); text-wrap: balance; }
+.splash-name { font-family: var(--f-key); font-weight: 700; font-size: clamp(32px, 8vw, 54px); line-height: 1.5; margin: 0; color: var(--accent); text-wrap: balance; }
 .splash-years { font-family: var(--f-label); font-size: 16px; color: var(--muted); margin: 0 0 12px; }
 .splash-btn { font-family: var(--f-label); font-size: 17px; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 3px; padding: 10px 34px; cursor: pointer; line-height: 1.6; }
 .splash-btn:hover { filter: brightness(1.08); }
 .orn { display: flex; justify-content: center; color: var(--gold); margin-block: 4px 14px; }
 .orn svg { width: min(260px, 70%); height: auto; overflow: visible; }
 .pager { margin-top: 26px; }
-.dropword { font-family: var(--f-display); font-weight: 700; font-size: 1.5em; color: var(--accent); line-height: 1; }
+.dropword { font-family: var(--f-key); font-weight: 700; font-size: 1.5em; color: var(--accent); line-height: 1; }
 
 @property --accent { syntax: '<color>'; inherits: true; initial-value: #0e5b47; }
 @property --gold { syntax: '<color>'; inherits: true; initial-value: #9a7425; }
@@ -1384,6 +1385,20 @@ a.splash-btn{text-decoration:none;display:inline-block}
       <p class="link-line media-row arow"><a class="media" href="https://en.islamway.net/recitation/12128/surat-al-asr-the-time" target="_blank" rel="noopener">تراويح الشيخ علي جابر — طريق الإسلام</a><a class="media" href="https://qurancentral.com/audio/abdullah-ali-jabir/" target="_blank" rel="noopener">المصحف كاملاً — Quran Central</a></p>
     </div>
   </div>
+<div class="when aonly">
+    <div class="yr"><b>الليالي</b></div>
+    <div>
+      <h3>الليالي الرمضانية</h3>
+      <p>تسجيلات ليالي رمضان من المسجد الحرام، مرتبة بالأعوام.</p>
+    </div>
+  </div>
+  <div class="when aonly">
+    <div class="yr"><b>١٤٠٢</b>هـ</div>
+    <div>
+      <h3>ليالي رمضان ١٤٠٢ هـ</h3>
+      <p class="link-line media-row arow"><a class="media aud" href="https://alijaber.net/nights/1402/22-9-1402tkjs.mp3" target="_blank" rel="noopener">استمع: ليلة ٢٢ رمضان</a><a class="media aud" href="https://alijaber.net/nights/1402/23-9-1402tkjs.mp3" target="_blank" rel="noopener">استمع: ليلة ٢٣ رمضان</a><a class="media aud" href="https://alijaber.net/nights/1402/Al-Maedah_51-109_25-9-1402-tk.mp3" target="_blank" rel="noopener">استمع: سورة المائدة (الآيات ٥١–١٠٩) — ليلة ٢٥ رمضان</a><a class="media aud" href="https://alijaber.net/nights/1402/AlAraaf_54-186_27-9-1402tjks.mp3" target="_blank" rel="noopener">استمع: سورة الأعراف (الآيات ٥٤–١٨٦) — ليلة ٢٧ رمضان</a><a class="media aud" href="https://alijaber.net/nights/1402/AlAnfaal-AtTawbah_28-9-1402tkjs.mp3" target="_blank" rel="noopener">استمع: سورتا الأنفال والتوبة — ليلة ٢٨ رمضان</a></p>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -1586,7 +1601,7 @@ a.splash-btn{text-decoration:none;display:inline-block}
     prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
     top.hidden = window.scrollY < 600;
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  var scT = false; window.addEventListener('scroll', function () { if (scT) return; scT = true; requestAnimationFrame(function () { scT = false; onScroll(); }); }, { passive: true });
   top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.addEventListener('seerah:view', onScroll);
   onScroll();
@@ -1709,6 +1724,19 @@ a.splash-btn{text-decoration:none;display:inline-block}
     p.insertBefore(span, n.nextSibling);
     p.insertBefore(document.createTextNode(rest), span.nextSibling);
   });
+})();
+</script>
+<script>
+/* نسخة احتياطية للعلامة والمظلّلات والمذكرات في الكوكي (تُستعاد إذا مُسح التخزين) */
+(function(){
+  var KS=['seerah_bm','seerah_hl'],MAX=3600;
+  function ck(k){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));if(!m)return null;try{return decodeURIComponent(m[1])}catch(e){return null}}
+  function put(k,v){try{
+    if(v==null||v==='null'||v==='[]'){document.cookie=k+'=;max-age=0;path=/';return}
+    var e=encodeURIComponent(v);if(e.length>MAX)return;
+    document.cookie=k+'='+e+';max-age=63072000;path=/;SameSite=Lax'}catch(x){}}
+  KS.forEach(function(k){try{if(localStorage.getItem(k)==null){var v=ck(k);if(v!=null)localStorage.setItem(k,v)}}catch(e){}});
+  try{var o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){o.apply(this,arguments);if(this===window.localStorage&&KS.indexOf(k)>-1)put(k,v)}}catch(e){}
 })();
 </script>
 <script>
@@ -2052,8 +2080,8 @@ a.splash-btn{text-decoration:none;display:inline-block}
   if (!reduce) {
     var last = performance.now(), lastY = window.scrollY, sv = 0;
     (function tick(now) {
+      if (window.seerahBusy || document.hidden || now - last < 30) { if (window.seerahBusy || document.hidden) last = now; requestAnimationFrame(tick); return; }
       var dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (window.seerahBusy) { requestAnimationFrame(tick); return; }
       var y = window.scrollY, dy = Math.abs(y - lastY); lastY = y;
       sv += ((dy / Math.max(dt, 0.001)) - sv) * (1 - Math.exp(-dt / 0.25));
       var want = Math.max(target, 1 + Math.min(11, sv / 140));
@@ -2378,6 +2406,121 @@ body.vmOn .mandala,body.vmOn [class*="mandala"],body.vmOn canvas{visibility:hidd
   if(window.Android||window.AndroidInterface||window.ReactNativeWebView||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))inApp=true;
   if(inApp)b.style.display='none';
 }catch(e){}})();
+</script>
+<script>
+/* مزامنة تلقائية مع البريد: تُحفظ العلامة والمظلّلات والمذكرات على KVdb وتُستعاد عند الدخول من أي جهاز */
+(function(){
+  var KV='';   /* ← ضع هنا معرّف الـ bucket من kvdb.io */
+  if(!KV)return;
+  var KS=['seerah_bm','seerah_hl','seerah_theme','seerah_fs'],T='seerah_sync_t',timer=0,ls=window.localStorage;
+  var raw=Storage.prototype.setItem;
+  function usr(){return window.seerahUser}
+  function sha(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b),function(v){return('0'+v.toString(16)).slice(-2)}).join('').slice(0,40)})}
+  function key(){return sha('sync|'+window.seerahNorm(usr())).then(function(h){return 'https://kvdb.io/'+KV+'/u'+h})}
+  function snap(){var d={};KS.forEach(function(k){var v=ls.getItem(k);if(v!=null)d[k]=v});return d}
+  function has(){return KS.some(function(k){return ls.getItem(k)!=null})}
+  function push(){key().then(function(u){
+    return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},keepalive:true,
+      body:JSON.stringify({t:+ls.getItem(T)||Date.now(),d:snap()})})}).catch(function(){})}
+  function sched(){clearTimeout(timer);timer=setTimeout(push,1500)}
+  Storage.prototype.setItem=function(k,v){raw.apply(this,arguments);
+    if(this===ls&&KS.indexOf(k)>-1){raw.call(ls,T,String(Date.now()));if(usr())sched()}};
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&timer){clearTimeout(timer);timer=0;push()}});
+  function merge(a,b){try{var x=JSON.parse(a||'[]'),y=JSON.parse(b||'[]'),seen={},out=[];
+    x.concat(y).forEach(function(i){var j=JSON.stringify(i);if(!seen[j]){seen[j]=1;out.push(i)}});return JSON.stringify(out)}catch(e){return b||a}}
+  function pull(){
+    key().then(function(u){return fetch(u).then(function(r){
+      if(r.status===404){if(has()){raw.call(ls,T,String(Date.now()));push()}return}
+      if(!r.ok)return;
+      return r.text().then(function(t){var j;try{j=JSON.parse(t)}catch(e){return}
+        if(!j||!j.d)return;var lt=+ls.getItem(T)||0;
+        if(lt===0&&has()){                       /* أول مزامنة ومعه بيانات محلية: ندمج ثم نرفع */
+          var d=j.d;raw.call(ls,'seerah_hl',merge(ls.getItem('seerah_hl'),d.seerah_hl));
+          if(ls.getItem('seerah_bm')==null&&d.seerah_bm)raw.call(ls,'seerah_bm',d.seerah_bm);
+          raw.call(ls,T,String(Date.now()));push();location.reload();return}
+        if(j.t>lt){
+          KS.forEach(function(k){if(typeof j.d[k]==='string')raw.call(ls,k,j.d[k]);else ls.removeItem(k)});
+          raw.call(ls,T,String(j.t));location.reload()}
+        else if(lt>j.t)push();
+      })})}).catch(function(){})}
+  if(usr())pull();else document.addEventListener('seerah:login',pull,{once:true});
+})();
+</script>
+<style>
+#ct{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:150;background:#1d1a12;color:#f3ead2;border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:520px;margin-inline:auto;direction:rtl}
+#ct[hidden]{display:none}
+#ct span{flex:1;font-size:14px;line-height:1.6}
+#ct button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--gold);color:#1a1405}
+#ct button.x{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.3);font-weight:400}
+body.mpOn #ct{bottom:calc(130px + env(safe-area-inset-bottom))}
+</style>
+<div id="ct" hidden role="dialog"><span id="ctT"></span><button type="button" id="ctY"></button><button type="button" class="x" id="ctN">لاحقًا</button></div>
+<script>
+/* متابعة القراءة والاستماع + التنبيهات */
+(function(){
+  var LS=window.localStorage,P='seerah_prog',A='seerah_aud',NQ='seerah_notif_asked';
+  var MSG_A='أخي/أختي بالله.. أكمل تعطير سمعك بالقرآن الكريم',
+      MSG_R='أخي/أختي الكريم.. أكمل قراءة سيرة الشيخ علي جابر، ففيها بقية تنتظرك';
+  function g(k){try{return JSON.parse(LS.getItem(k))}catch(e){return null}}
+  function w(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
+  function curView(){var v=document.querySelector('section.view:not([hidden])');return v?v.getAttribute('data-view'):''}
+  /* ---- تتبّع القراءة ---- */
+  var st=0;
+  function saveRead(){var v=curView();if(!v||v==='tilawa')return;
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    if(v==='khitam'&&h>0&&y>h-200){try{LS.removeItem(P)}catch(e){}return}
+    if(y<150&&v==='intro'){return}
+    w(P,{v:v,y:Math.round(y),ts:Date.now()})}
+  addEventListener('scroll',function(){if(st)return;st=setTimeout(function(){st=0;saveRead()},2500)},{passive:true});
+  /* ---- تتبّع الاستماع ---- */
+  var lastT=0,op=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+    var el=this;
+    if(el.tagName==='AUDIO'&&!el.__sk){el.__sk=1;window.__seerahAud=el;
+      el.addEventListener('timeupdate',function(){var n=Date.now();if(n-lastT<4000||!el.src)return;lastT=n;
+        var t=document.getElementById('mpT');w(A,{src:el.src,t:Math.floor(el.currentTime),d:el.duration||0,title:t?t.textContent:'',ts:n})});
+      el.addEventListener('ended',function(){try{LS.removeItem(A)}catch(e){}})}
+    return op.apply(el,arguments)};
+  /* ---- بطاقة المتابعة ---- */
+  var ct=document.getElementById('ct'),T=document.getElementById('ctT'),Y=document.getElementById('ctY'),N=document.getElementById('ctN'),act=null;
+  function card(txt,btn,fn){T.textContent=txt;Y.textContent=btn;act=fn;ct.hidden=false}
+  N.addEventListener('click',function(){ct.hidden=true;next()});
+  Y.addEventListener('click',function(){ct.hidden=true;var f=act;act=null;if(f)f();next()});
+  var queue=[];function next(){var f=queue.shift();if(f)setTimeout(f,400)}
+  function resumeRead(p){return function(){if(window.seerahShow)window.seerahShow(p.v);setTimeout(function(){scrollTo({top:p.y,behavior:'smooth'})},300)}}
+  function resumeAud(a){return function(){
+    var l=null;[].forEach.call(document.querySelectorAll('a.media.aud'),function(x){if(x.href===a.src)l=x});
+    if(!l)return;l.click();
+    (function wait(n){var au=window.__seerahAud;
+      if(au&&au.src===a.src){var set=function(){try{au.currentTime=a.t}catch(e){}};au.readyState>=1?set():au.addEventListener('loadedmetadata',set,{once:true})}
+      else if(n<20)setTimeout(function(){wait(n+1)},150)})(0)}}
+  function askNotif(){
+    if(!('Notification' in window)||Notification.permission!=='default'||LS.getItem(NQ))return;
+    card('هل تسمح بإرسال تنبيهات تذكّرك بإكمال القراءة أو الاستماع؟','السماح',function(){
+      try{LS.setItem(NQ,'1');var r=Notification.requestPermission();if(r&&r.catch)r.catch(function(){})}catch(e){}});
+    N.onclick=function(){try{LS.setItem(NQ,'1')}catch(e){}ct.hidden=true;next()}}
+  function start(){
+    var a=g(A),p=g(P);
+    if(a&&a.src&&a.t>5&&(!a.d||a.t<a.d-5))queue.push(function(){card('لم تكمل الاستماع إلى: '+(a.title||'التلاوة')+'. هل تكمل من حيث توقفت؟','أكمل الاستماع',resumeAud(a))});
+    if(p&&p.v&&p.y>300)queue.push(function(){card('لم تكمل قراءة السيرة. هل تكمل من حيث توقفت؟','أكمل القراءة',resumeRead(p))});
+    queue.push(askNotif);
+    setTimeout(next,2500)}
+  function ready(){
+    var sp=document.getElementById('splash');
+    if(sp&&!sp.hidden){var go=function(){setTimeout(start,600)};['splashGo','splashTil'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',go,{once:true})})}
+    else start()}
+  if(window.seerahUser)ready();else document.addEventListener('seerah:login',ready,{once:true});
+  /* ---- إشعار عند مغادرة الصفحة (حيث يدعمه المتصفح) ---- */
+  var nt=0;
+  function notify(){
+    try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+      var a=g(A),p=g(P),fresh=a&&a.ts>=(p?p.ts:0),txt=(a&&a.t>5&&(!a.d||a.t<a.d-5)&&fresh)?MSG_A:(p&&p.y>300?MSG_R:(a&&a.t>5?MSG_A:''));
+      if(!txt)return;new Notification('سيرة الشيخ علي جابر',{body:txt,tag:'seerah-continue',dir:'rtl',lang:'ar'})}catch(e){}}
+  document.addEventListener('visibilitychange',function(){
+    clearTimeout(nt);
+    if(document.hidden){saveRead();nt=setTimeout(notify,20*60*1000)}});
+})();
 </script>
 </body>
 </html>
