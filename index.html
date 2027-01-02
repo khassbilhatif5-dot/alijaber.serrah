@@ -55,7 +55,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 html{color-scheme:light dark}
 /* Layout: a bound-volume feel. Sticky chapter bar, one chapter visible at a time, long-form Naskh text in a narrow column, hijri-year markers on the margin where order is real. */
@@ -68,9 +68,9 @@ html{color-scheme:light dark}
   --accent: #0e5b47;
   --gold: #9a7425;
   --on-accent: #f6f7f3;
-  --f-display: "Aref Ruqaa", "Amiri", "Noto Naskh Arabic", serif;
-  --f-body: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Simplified Arabic", serif;
-  --f-label: "Reem Kufi", "Noto Naskh Arabic", "Segoe UI", sans-serif;
+  --f-display: "Tajawal", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
+  --f-body: "Tajawal", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
+  --f-label: "Tajawal", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="paper"]) {
@@ -1392,7 +1392,7 @@ a.splash-btn{text-decoration:none;display:inline-block}
 <footer>
   سيرة الشيخ الدكتور علي بن عبدالله بن علي جابر، رحمه الله<br>
   المصدر: alijaber.net/cv.html · نسخة أولية للمراجعة
-  <p class="visits" id="visits" hidden>عدد الزوار: <b id="visitsN">٠</b><span class="vnote">يُحسب كل جهاز مرة واحدة، دون جمع أي بيانات شخصية</span></p>
+  <p class="visits" id="visits" hidden>عدد الزوار: <b id="visitsN">٠</b><span class="vnote">يُحسب كل بريد إلكتروني مرة واحدة</span></p>
 </footer>
 <style>
 .visits{margin:14px 0 0;font-family:var(--f-label);font-size:13px;color:var(--muted)}
@@ -1400,9 +1400,56 @@ a.splash-btn{text-decoration:none;display:inline-block}
 .visits .vnote{display:block;font-size:11px;opacity:.75;margin-top:2px}
 .visits b{color:var(--gold);font-weight:700;font-size:15px;margin-inline:4px}
 </style>
+<style>
+#lg{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl}
+#lg[hidden]{display:none}
+#lg .lgc{width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:14px}
+#lg h2{margin:0;font-size:24px;color:var(--gold)}
+#lg p{margin:0;opacity:.85;line-height:1.7;font-size:14px}
+#lg input{width:100%;box-sizing:border-box;padding:13px 14px;font:inherit;font-size:16px;text-align:center;border-radius:12px;border:1px solid var(--gold);background:rgba(255,255,255,.06);color:inherit;outline:none}
+#lg input:focus{box-shadow:0 0 0 2px rgba(201,162,74,.4)}
+#lg button{padding:13px;font:inherit;font-size:16px;font-weight:700;border-radius:12px;border:0;background:var(--gold);color:#1a1405;cursor:pointer}
+#lg .lge{color:#e7877d;font-size:13px;min-height:18px}
+#lg .lgn{font-size:12px;opacity:.7;margin-top:6px}
+</style>
+<div id="lg" hidden role="dialog" aria-label="تسجيل الدخول">
+  <form class="lgc" id="lgf" autocomplete="off" novalidate>
+    <h2>تسجيل الدخول</h2>
+    <p>أدخل بريدك الإلكتروني للدخول إلى الموقع.</p>
+    <input id="lgName" type="email" dir="ltr" maxlength="80" placeholder="example@email.com" aria-label="البريد الإلكتروني" autocomplete="email" inputmode="email" enterkeyhint="go">
+    <div class="lge" id="lgErr" role="alert"></div>
+    <button type="submit">دخول</button>
+    <p class="lgn">يلزم تسجيل الدخول لحفظ نشاطكم أثناء التجول في الموقع.</p>
+  </form>
+</div>
 <script>
 (function(){
-  var B='https://abacus.jasoncameron.dev',NS='ali-jaber-seerah-v2',F='seerah_counted_v2';
+  var K='seerah_user',el=document.getElementById('lg'),f=document.getElementById('lgf'),
+      inp=document.getElementById('lgName'),err=document.getElementById('lgErr');
+  function norm(n){return String(n||'').trim().toLowerCase()}
+  function ok(n){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(norm(n))}
+  window.seerahNorm=norm;
+  function done(n){window.seerahUser=n;document.documentElement.classList.remove('lgOn');if(el)el.hidden=true;
+    try{document.dispatchEvent(new CustomEvent('seerah:login',{detail:n}))}catch(e){}}
+  var saved='';try{saved=localStorage.getItem(K)||''}catch(e){}
+  if(!saved){var mm=document.cookie.match(/(?:^|; )seerah_user=([^;]*)/);if(mm){try{saved=decodeURIComponent(mm[1])}catch(e){}}}
+  if(saved&&ok(saved)){try{localStorage.setItem(K,saved)}catch(e){}}
+  if(ok(saved)){window.seerahUser=saved;return}
+  if(!el||!f)return;
+  el.hidden=false;document.documentElement.classList.add('lgOn');
+  setTimeout(function(){try{inp.focus()}catch(e){}},200);
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var n=inp.value.trim();
+    if(!ok(n)){err.textContent='اكتب بريدًا إلكترونيًا صحيحًا.';return}
+    try{localStorage.setItem(K,n)}catch(e){}
+    try{document.cookie='seerah_user='+encodeURIComponent(n)+';max-age=63072000;path=/;SameSite=Lax'}catch(e){}
+    done(n)});
+})();
+</script>
+<style>html.lgOn,html.lgOn body{overflow:hidden}</style>
+<script>
+(function(){
+  var B='https://abacus.jasoncameron.dev',NS='ali-jaber-seerah-v3',F='seerah_counted_v3';
   var box=document.getElementById('visits'),out=document.getElementById('visitsN');
   if(!box||!out||!window.fetch)return;
   function api(kind,key){return fetch(B+'/'+kind+'/'+NS+'/'+key).then(function(r){
@@ -1416,10 +1463,9 @@ a.splash-btn{text-decoration:none;display:inline-block}
     (function f(now){var p=Math.min(1,(now-s)/d);out.textContent=fmt(t*(1-Math.pow(1-p,3)));
       if(p<1)requestAnimationFrame(f)})(s);
   }
-  function flagged(){var v=false;try{v=localStorage.getItem(F)==='1'}catch(e){}
-    return v||document.cookie.indexOf('seerah_v2=1')>-1}
-  function mark(){try{localStorage.setItem(F,'1')}catch(e){}
-    try{document.cookie='seerah_v2=1;max-age=31536000;path=/;SameSite=Lax'}catch(e){}}
+  function flagged(){var v=false;try{v=localStorage.getItem(F)===window.seerahNorm(window.seerahUser)}catch(e){}
+    return v}
+  function mark(){try{localStorage.setItem(F,window.seerahNorm(window.seerahUser))}catch(e){}}
   function djb(str){var h=5381,i=str.length;while(i)h=(h*33)^str.charCodeAt(--i);return(h>>>0).toString(16)}
   function sha(str){
     if(window.crypto&&crypto.subtle&&window.TextEncoder){
@@ -1437,15 +1483,18 @@ a.splash-btn{text-decoration:none;display:inline-block}
       window.devicePixelRatio,n.hardwareConcurrency,n.deviceMemory,n.maxTouchPoints,tz,c].join('|'))}
   function total(){return api('get','total').then(function(j){return j.missing?null:j.value})}
   function count(){
-    return fingerprint().then(function(fp){
-      var key='v-'+fp;
+    return sha('e|'+window.seerahNorm(window.seerahUser)).then(function(fp){
+      var key='u-'+fp;
       return api('get',key).then(function(r){
         if(!r.missing){mark();return total()}            /* هذا الجهاز مسجَّل من قبل */
         return api('hit',key).then(function(){return api('hit','total')}).then(function(j){mark();return j.value})
       })})}
-  var bot=navigator.webdriver;
-  var run=(bot||flagged())?total():count();
-  run.then(function(v){if(v!=null)show(v)}).catch(function(){});
+  function start(){
+    var bot=navigator.webdriver;
+    var run=(bot||flagged())?total():count();
+    run.then(function(v){if(v!=null)show(v)}).catch(function(){});
+  }
+  if(window.seerahUser)start();else document.addEventListener('seerah:login',start,{once:true});
 })();
 </script>
 
